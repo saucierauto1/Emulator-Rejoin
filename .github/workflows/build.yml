@@ -10,6 +10,9 @@
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v4
+         - name: Work out the version number
+           shell: bash
+           run: echo "BUILD=$((GITHUB_RUN_NUMBER + 22))" >> "$GITHUB_ENV"
          - uses: actions/setup-java@v4
            with:
              distribution: temurin
@@ -25,6 +28,6 @@
              path: NovaHopRejoin.apk
          - uses: softprops/action-gh-release@v2
            with:
-             tag_name: v1.0.${{ github.run_number }}
-             name: NovaHop Rejoin v1.0.${{ github.run_number }}
+             tag_name: v1.0.${{ env.BUILD }}
+             name: NovaHop Rejoin v1.0.${{ env.BUILD }}
              files: NovaHopRejoin.apk
